@@ -17,6 +17,24 @@ abstract final class AppColors {
   static const grid = Color(0xFFE3E8E4);
 }
 
+/// How the screen is arranged, chosen from the size of the window.
+enum AppLayout {
+  /// Sidebar on the left: computers and tablets.
+  wide,
+
+  /// Buttons along the bottom: phones held upright and narrow windows.
+  phone,
+
+  /// Slim buttons on the left: phones on their side and short windows.
+  phoneSideways;
+
+  static AppLayout of(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    if (size.width >= 600 && size.height < 480) return phoneSideways;
+    return size.width < 700 ? phone : wide;
+  }
+}
+
 /// Trail colors on the forest map and in its key.
 Color trailColor(int i) => const [
   Color(0xFF2E6E54), Color(0xFFB9822A), Color(0xFF3F6A9A), //

@@ -36,7 +36,15 @@ class MapView extends StatelessWidget {
             ).contains(p);
       if (hit) return i;
     }
-    return null;
+    // On a small map, take the nearest spot within a fingertip.
+    int? nearest;
+    var reach = 24 / scale;
+    if (reach <= 30) return null;
+    for (final (i, s) in spots.indexed) {
+      final d = (p - s.at).distance;
+      if (d < reach) (nearest, reach) = (i, d);
+    }
+    return nearest;
   }
 
   @override
@@ -129,13 +137,18 @@ Paint _line(Color c, double w) => Paint()
 // -------------------------------------------------------------------- forest
 
 class ForestPainter extends CustomPainter {
-  ForestPainter(this.forest, this.selected);
+  ForestPainter(this.forest, this.selected, {this.numbersOnly = false});
   final Forest forest;
   final int? selected;
 
+  /// Bigger numbers and no names, for maps too small to read names on.
+  final bool numbersOnly;
+
   @override
   bool shouldRepaint(ForestPainter old) =>
-      old.forest != forest || old.selected != selected;
+      old.forest != forest ||
+      old.selected != selected ||
+      old.numbersOnly != numbersOnly;
 
   /// A gently curved path, so trails look walked rather than ruled.
   Path _path(PathLink l, Random r) {
@@ -171,10 +184,11 @@ class ForestPainter extends CustomPainter {
     }
     for (final (i, s) in forest.spots.indexed) {
       final ends = s.tag.isNotEmpty, on = i == selected;
-      canvas.drawCircle(s.at, 21, Paint()..color = AppColors.map);
+      final radius = numbersOnly ? 32.0 : 17.5;
+      canvas.drawCircle(s.at, radius + 3.5, Paint()..color = AppColors.map);
       canvas.drawCircle(
         s.at,
-        17.5,
+        radius,
         Paint()
           ..color = on
               ? AppColors.accent
@@ -182,17 +196,18 @@ class ForestPainter extends CustomPainter {
       );
       canvas.drawCircle(
         s.at,
-        17.5,
-        _line(on ? AppColors.accent : AppColors.ink, 2),
+        radius,
+        _line(on ? AppColors.accent : AppColors.ink, numbersOnly ? 4 : 2),
       );
       _text(
         canvas,
         '${s.number}',
         s.at,
-        size: 16,
+        size: numbersOnly ? 38 : 16,
         weight: FontWeight.w600,
         color: on || ends ? Colors.white : AppColors.ink,
       );
+      if (numbersOnly) continue;
       _text(
         canvas,
         ends ? '${s.title}\n(${s.tag})' : s.title,
@@ -261,13 +276,18 @@ class ForestPainter extends CustomPainter {
 // ------------------------------------------------------------------- dungeon
 
 class DungeonPainter extends CustomPainter {
-  DungeonPainter(this.dungeon, this.selected);
+  DungeonPainter(this.dungeon, this.selected, {this.numbersOnly = false});
   final Dungeon dungeon;
   final int? selected;
 
+  /// Bigger numbers and no names, for maps too small to read names on.
+  final bool numbersOnly;
+
   @override
   bool shouldRepaint(DungeonPainter old) =>
-      old.dungeon != dungeon || old.selected != selected;
+      old.dungeon != dungeon ||
+      old.selected != selected ||
+      old.numbersOnly != numbersOnly;
 
   Path _room(Spot s, [double grow = 0]) {
     final rect = Rect.fromCenter(
@@ -354,12 +374,13 @@ class DungeonPainter extends CustomPainter {
       _text(
         canvas,
         '${s.number}',
-        s.at - const Offset(0, 9),
-        size: 25,
+        numbersOnly ? s.at : s.at - const Offset(0, 9),
+        size: numbersOnly ? 40 : 25,
         weight: FontWeight.w700,
         color: on ? AppColors.accent : AppColors.ink,
         halo: Colors.white,
       );
+      if (numbersOnly) continue;
       _text(
         canvas,
         s.tag.isEmpty ? s.kind.label : 'Entrance',

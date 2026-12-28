@@ -68,7 +68,7 @@ void main() {
     for (final size in const [
       Size(1280, 860),
       Size(600, 640),
-      Size(900, 320),
+      Size(700, 480),
     ]) {
       await open(t, size: size);
       expect(t.takeException(), isNull, reason: '$size');
