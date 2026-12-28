@@ -6,7 +6,10 @@ ________________________________________________________________________________
 A Windows and web app that rolls NPCs, hirelings, forests and dungeons for
 Cairn 2nd Edition. It works offline.
 
-To use it, download `Cairn Tables.html` and open it in Chrome, Edge or Firefox.
+The easiest way to use it is on the web: https://drytoa5t.github.io/cairn-tables/
+
+To use it offline, download `Cairn Tables.html` and open it in Chrome, Edge or
+Firefox.
 
 ## Build and run
 
