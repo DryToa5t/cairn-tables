@@ -1,5 +1,8 @@
 # Cairn Tables
 
+DISCLAIMER:  Although this uses the cairn 2e rules and tables from the online website https://cairnrpg.com/second-edition/ it was completely made with Claude code.  I want this fact to be front and center because I know there are some negative views on AI in creative rolls.  I personally thought this was an ok use because it's literally just rolling on tables as directed in the rules.  It should also be said that I am not a programmer I am learning but I did not have any input in this other than prompting Claude.  
+_______________________________________________________________________________________________________________________________________________________________________________________________________________
+
 A Windows and web app that rolls NPCs, hirelings, forests and dungeons for
 Cairn 2nd Edition. It works offline.
 
